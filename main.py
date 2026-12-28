@@ -25,6 +25,7 @@ age = {}          # symbol -> bars held
 
 
 def on_batch(state, batch):
+    prior = dict(prev_close)   # closes as of the previous bar
     for bar in batch["bars"]:
         prev_close[bar["symbol"]] = int(bar["c"])
     if state.warming_up:
@@ -34,7 +35,7 @@ def on_batch(state, batch):
     for symbol in held:
         age[symbol] = age.get(symbol, 0) + 1
         c = state.close(symbol)
-        pc = prev_close.get(symbol)
+        pc = prior.get(symbol)
         if c is None or pc is None:
             continue
         ret = (c - pc) * 10000 // pc
@@ -47,7 +48,7 @@ def on_batch(state, batch):
         if symbol in state.positions:
             continue
         c = state.close(symbol)
-        pc = prev_close.get(symbol)
+        pc = prior.get(symbol)
         if c is None or pc is None:
             continue
         ret = (c - pc) * 10000 // pc

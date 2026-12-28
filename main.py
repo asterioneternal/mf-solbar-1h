@@ -12,7 +12,7 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"))
 import makefun_bars
 
-DIP_BPS = -400          # buy when the latest close fell 4%+ below the prior close
+DIP_BPS = -300          # buy when the latest close fell 4%+ below the prior close
 BOUNCE_BPS = 200        # sell when the latest close bounced 2%+ above the prior close
 MAX_HOLD_BARS = 24      # sell a position that has been held one full day of bars
 WEIGHT_NUM = 2500       # 25% of equity per position, matching caps.max_weight_bps
